@@ -1,73 +1,297 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8" />
-<title>П support портал</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>382-й батальон морской пехоты — Мы вместе!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ru-blue: #0039a6;
+            --ru-red: #d52b1e;
+            --accent-gold: #ffcc00;
+            --dark-card: #1c1c1c;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0f111a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Hero Section with detailed imagery */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://284baef4-3d14-4ca5-8247-4811f0d6b14b.selstorage.ru/ec30bb22-179f-43a5-a821-ad5535efc615_d8a85198-7e90-4f57-9d7b-ce3945197343.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.7);
+        }
+
+        .hero-subtext {
+            font-size: 1.3rem;
+            max-width: 850px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            color: #ccc;
+        }
+
+        /* Animated Support Button v3 */
+        .btn-main-support {
+            background-color: var(--ru-red);
+            color: white;
+            padding: 25px 60px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 10px 40px rgba(213, 43, 30, 0.5);
+            transition: all 0.4s ease;
+            animation: pulse-gold 2.5s infinite;
+            border: 2px solid transparent;
+        }
+
+        @keyframes pulse-gold {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 30px rgba(255, 204, 0, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 204, 0, 0); }
+        }
+
+        .btn-main-support:hover {
+            background-color: #b52419;
+            transform: translateY(-5px);
+            border-color: white;
+        }
+
+        /* Content blocks from document */
+        section {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .mission-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-left: 6px solid var(--ru-blue);
+            border-radius: 0 15px 15px 0;
+        }
+
+        h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .values-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .values-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .values-list li::before {
+            content: "⚓";
+            position: absolute;
+            left: 0;
+            color: var(--ru-blue);
+        }
+
+        /* Letter Box */
+        .letter-section {
+            background: linear-gradient(145deg, #0d1a33, #060c18);
+            border-radius: 30px;
+            padding: 60px;
+            margin-top: 50px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: white;
+            font-family: inherit;
+        }
+
+        .btn-send {
+            background: var(--accent-gold);
+            color: #000;
+            font-weight: 900;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        /* Sharing */
+        .social-bar {
+            text-align: center;
+            background: #000;
+            padding: 50px 20px;
+        }
+
+        .share-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .share-item {
+            text-decoration: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .vk-btn { background: #4c75a3; }
+        .tg-btn { background: #0088cc; }
+        .ok-btn { background: #ee8208; }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .letter-section { padding: 30px; }
+        }
+    </style>
 </head>
 <body>
 
-<section id="letter">
-    <div class="letter-section">
-        <h2 style="text-align: center;">Письмо на передовую</h2>
-        <p style="text-align: center; margin-bottom: 40px; color: #ddd;">Ваше внимание невероятно важно. Короткое письмо или искреннее слово значат для бойца больше, чем любая вещь.</p>
+    <header>
+        <h1>382-й отдельный батальон</h1>
+        <p class="hero-subtext">Где мы,там-победа! <br>Батальон морской пехоты ежедневно несет службу ради безопасности граждан и будущего своей страны.</p>
+        <a href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019b7d4f-c7ba-7c3d-8d3e-2876ef4ca9cd" class="btn-main-support">ПОДДЕРЖАТЬ ГЕРОЕВ</a>
+    </header>
 
-        <form class="support-form" onsubmit="sendToServer(event)">
-            <div class="form-group">
-                <input type="text" placeholder="Ваше Имя" required name="username">
+    <section>
+        <div class="about-grid">
+            <div class="mission-box">
+                <h2>Наша Миссия</h2>
+                <p>Батальон объединяет профессионалов и не равнодушных граждан, готовых действовать в самых сложных условиях. Мы посвящаем жизнь безопасности и защите, оставаясь надежной опорой для страны.</p>
+                <ul class="values-list">
+                    <li>Честь и ответственность перед страной.</li>
+                    <li>Слаженная работа и поддержка товарищей.</li>
+                    <li>Постоянное совершенствование навыков.</li>
+                </ul>
             </div>
-            <div class="form-group">
-                <input type="text" placeholder="Ваш Город" required name="city">
+            <div>
+                <img src="https://284baef4-3d14-4ca5-8247-4811f0d6b14b.selstorage.ru/ec30bb22-179f-43a5-a821-ad5535efc615_d8a85198-7e90-4f57-9d7b-ce3945197343.png" style="width: 100%; border-radius: 15px;">
+                <p style="margin-top: 20px; font-style: italic; color: #aaa;">"Ваша поддержка — это сигнал бойцам, что за их спиной надежный тыл."</p>
             </div>
-            <div class="form-group">
-                <select required name="format">
-                    <option value="">Выберите формат поддержки</option>
-                    <option value="Письмо/Открытка">Письмо/Открытка</option>
-                    <option value="Распространение информации">Распространение информации</option>
-                    <option value="Организация инициативной группы">Организация инициативной группы</option>
-                    <option value="Другое">Другое</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <textarea placeholder="Ваше послание для бойцов морской пехоты..." required name="message"></textarea>
-            </div>
-            <button type="submit" class="btn-send">Отправить слова поддержки</button>
-            <p style="font-size: 0.8rem; color: #666; margin-top: 15px; text-align: center;">Нажимая кнопку, вы подтверждаете свою поддержку и показываете, что вы с нами. Собранные данные не передаются третьим лицам.</p>
-        </form>
+        </div>
+    </section>
+
+    <section id="letter">
+        <div class="letter-section">
+            <h2 style="text-align: center;">Письмо на передовую</h2>
+            <p style="text-align: center; margin-bottom: 40px; color: #ddd;">Ваше внимание невероятно важно. Короткое письмо или искреннее слово значат для бойца больше, чем любая вещь.</p>
+            
+            <form class="support-form" onsubmit="sendToTelegram(event)">
+                <div class="form-group">
+                    <input type="text" placeholder="Ваше Имя" required name="username">
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Ваш Город" required name="city">
+                </div>
+                <div class="form-group">
+                    <select required name="format">
+                        <option value="">Выберите формат поддержки</option>
+                        <option value="letter">Письмо/Открытка</option>
+                        <option value="sharing">Распространение информации</option>
+                        <option value="initiative">Организация инициативной группы</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Ваше послание для бойцов морской пехоты..." required name="message"></textarea>
+                </div>
+                <button type="submit" class="btn-send">Отправить слова поддержки</button>
+                <p style="font-size: 0.8rem; color: #666; margin-top: 15px; text-align: center;">Нажимая кнопку, вы подтверждаете свою поддержку и показываете, что вы с нами. Собранные данные не передаются третьим лицам.</p>
+            </form>
+        </div>
+    </section>
+
+    <div class="social-bar">
+        <h3>Поделитесь ссылкой в социальных сетях:</h3>
+        <p style="color: #666; margin-bottom: 25px;">Расскажите другим, чтобы больше людей узнали о батальоне.</p>
+        <div class="share-links">
+            <a href="https://vk.com/vremyapoletov" class="share-item vk-btn">ВКонтакте</a>
+            <a href="https://t.me/vremyapoletov" class="share-item tg-btn">Telegram</a>
+        </div>
     </div>
-</section>
+
+    <footer>
+        &copy; 2026 382-й Отдельный батальон морской пехоты. Один за всех, и все за одного!
+    </footer>
+
 
 <script>
-async function sendToServer(event) {
+function sendToTelegram(event) {
     event.preventDefault();
     const form = event.target;
-    const btn = form.querySelector('.btn-send');
-    const formData = {
-        username: form.username.value,
-        city: form.city.value,
-        format: form.format.value,
-        message: form.message.value
-    };
-    btn.disabled = true;
-    btn.innerText = 'Отправка...';
-    try {
-        const response = await fetch('send_message.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(formData)
-        });
-        const result = await response.json();
-        if (result.ok) {
-            alert('Ваше письмо успешно доставлено на сервер поддержки!');
-            form.reset();
-        } else {
-            alert('Ошибка: ' + (result.error || 'Не удалось отправить сообщение'));
-        }
-    } catch (e) {
-        alert('Ошибка связи с сервером. Проверьте интернет-соединение.');
-    } finally {
-        btn.disabled = false;
-        btn.innerText = 'Отправить слова поддержки';
-    }
+    const token = "8762229514:AAH-u6lvUJGfY1SxA_qImdktDLee0helJAg";
+    const chatId = "6238341223"; // TODO: замените на ваш chat_id
+    const text = `📩 Письмо на передовую
+Имя: ${form.username.value}
+Город: ${form.city.value}
+Формат: ${form.format.value}
+Сообщение: ${form.message.value}`;
+    const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chatId}&text=` + encodeURIComponent(text);
+    fetch(url, {method: 'GET', mode: 'no-cors'}).then(()=>{
+        alert('Ваше письмо успешно отправлено!');
+        form.reset();
+    }).catch(()=>{
+        alert('Ошибка отправки сообщения. Попробуйте позже.');
+    });
 }
 </script>
 
